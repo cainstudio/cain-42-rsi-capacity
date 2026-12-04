@@ -1,0 +1,17 @@
+{
+ "schema": "cain42.rsi.capacity.manifest.v1",
+ "study": "CAP-1-MEMORY-CAPACITY",
+ "files": {
+  "preregistration.json": "fc90c1401eb633a666eebb0c1a0267e9fbe59646f4eb5435e65eecc375e702ba",
+  "report_combined.json": "eae4f8e1ca4ae326914c05f3ea93a400c1c43af71801e8282a4fd62d37d25d79",
+  "report_seed101.json": "77348405da51bbc358b53cf4e8237a0003ebc0cb8057a2258ea615caa3017605",
+  "report_seed202.json": "c59aada796a831c84904d11ccada7ba12e9b04a881716d7c514a7b4743a1ae3c",
+  "rows_seed101.jsonl": "049752ad4cadbf97b87f4979eaf2f2cfd9423ec0f24ce0087f0acee9672b6f11",
+  "rows_seed202.jsonl": "cfdd67b9a1a9fdce371b1824121ac2811fa53682d8b3371d344a99dd4e2898b9",
+  "run.py": "022c9efb528bd006d8dc54936c39c014e6e648dd58e59e7cd56885fde2e4a788",
+  "witness.py": "db2785a56ef5a47969e54965a74ff15cf60666c9d22281e005454904f7bd734c",
+  "WITNESS.txt": "0899a11a8fb23674c54db117d6e5a52a319d5bf56f911e26de29fb74c8031cb9",
+  "FALSEWORK.json": "c8f5de3e4a856aa0c0e9bd2b2d0ce8fb0230029a498bddf4edc1766621f6ee05",
+  "LOOP.json": "edc9ddb829f4f40d4bfe6a516df246fafb0185521413bbb0210113aba67949fa"
+ }
+}

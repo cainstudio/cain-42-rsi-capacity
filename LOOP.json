@@ -1,0 +1,27 @@
+{
+ "schema": "cain42.proofloop.capacity.v1",
+ "steps": [
+  {
+   "stage": "DETECT",
+   "tool": "FALSEWORK",
+   "result": "grade from FALSEWORK.json"
+  },
+  {
+   "stage": "PROVE",
+   "tool": "KEYSTONE witness",
+   "result": "WITNESS.txt"
+  },
+  {
+   "stage": "SIGN",
+   "tool": "Ed25519 + SHA-256",
+   "result": "manifest signed"
+  },
+  {
+   "stage": "EXPORT",
+   "tool": "verify_offline.py",
+   "result": "recomputes rates and re-runs witness"
+  }
+ ],
+ "result": "capacity 128 removes the curation requirement on this substrate",
+ "verdict": "RSI still EXPERIMENTAL"
+}

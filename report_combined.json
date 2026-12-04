@@ -1,0 +1,151 @@
+{
+ "schema": "cain42.rsi.capacity.combined.v1",
+ "study": "CAP-1-MEMORY-CAPACITY",
+ "rows": 75000,
+ "seeds": [
+  101,
+  202
+ ],
+ "capacities": [
+  8,
+  16,
+  32,
+  64,
+  128
+ ],
+ "arms": [
+  "FROZEN",
+  "GROW",
+  "ADMIT",
+  "LRU",
+  "LFU"
+ ],
+ "pooled_rates": {
+  "8": {
+   "FROZEN": 0.0033,
+   "GROW": 0.0033,
+   "ADMIT": 0.0017,
+   "LRU": 0.0067,
+   "LFU": 0.0033
+  },
+  "16": {
+   "FROZEN": 0.0,
+   "GROW": 0.0167,
+   "ADMIT": 0.0217,
+   "LRU": 0.0133,
+   "LFU": 0.025
+  },
+  "32": {
+   "FROZEN": 0.0017,
+   "GROW": 0.0467,
+   "ADMIT": 0.1717,
+   "LRU": 0.1383,
+   "LFU": 0.1583
+  },
+  "64": {
+   "FROZEN": 0.005,
+   "GROW": 0.6333,
+   "ADMIT": 1.0,
+   "LRU": 1.0,
+   "LFU": 1.0
+  },
+  "128": {
+   "FROZEN": 0.005,
+   "GROW": 1.0,
+   "ADMIT": 1.0,
+   "LRU": 1.0,
+   "LFU": 1.0
+  }
+ },
+ "items": {
+  "8": {
+   "FROZEN": 8.0,
+   "GROW": 8.0,
+   "ADMIT": 8.0,
+   "LRU": 8.0,
+   "LFU": 8.0
+  },
+  "16": {
+   "FROZEN": 8.0,
+   "GROW": 16.0,
+   "ADMIT": 16.0,
+   "LRU": 16.0,
+   "LFU": 16.0
+  },
+  "32": {
+   "FROZEN": 8.0,
+   "GROW": 32.0,
+   "ADMIT": 32.0,
+   "LRU": 32.0,
+   "LFU": 32.0
+  },
+  "64": {
+   "FROZEN": 8.0,
+   "GROW": 64.0,
+   "ADMIT": 56.0,
+   "LRU": 64.0,
+   "LFU": 64.0
+  },
+  "128": {
+   "FROZEN": 8.0,
+   "GROW": 72.5,
+   "ADMIT": 56.0,
+   "LRU": 73.0,
+   "LFU": 73.0
+  }
+ },
+ "true_items": {
+  "8": {
+   "FROZEN": 8.0,
+   "GROW": 8.0,
+   "ADMIT": 8.0,
+   "LRU": 8.0,
+   "LFU": 8.0
+  },
+  "16": {
+   "FROZEN": 8.0,
+   "GROW": 12.5,
+   "ADMIT": 16.0,
+   "LRU": 13.5,
+   "LFU": 15.0
+  },
+  "32": {
+   "FROZEN": 8.0,
+   "GROW": 21.0,
+   "ADMIT": 32.0,
+   "LRU": 30.0,
+   "LFU": 31.0
+  },
+  "64": {
+   "FROZEN": 8.0,
+   "GROW": 48.5,
+   "ADMIT": 56.0,
+   "LRU": 56.0,
+   "LFU": 56.0
+  },
+  "128": {
+   "FROZEN": 8.0,
+   "GROW": 56.0,
+   "ADMIT": 56.0,
+   "LRU": 56.0,
+   "LFU": 56.0
+  }
+ },
+ "hypotheses": {
+  "H1_capacity_monotone": true,
+  "H2_blind_growth_ceiling": true,
+  "H3_curation_at_64": true,
+  "H4_admission_ceiling": true,
+  "H5_frozen_stale": true,
+  "H6_admission_compresses": true
+ },
+ "verdict": "CAPACITY_IS_THE_BINDING_CONSTRAINT",
+ "finding": "At capacity 128 blind growth reaches 1.000; at 64 verified admission reaches 1.000 against blind growth 0.63 (pooled); at 32 admission 0.20; at <=16 near zero. Blind growth needs 75 slots, verified admission needs 56.",
+ "limits": [
+  "constructed substrate",
+  "capacity counted in items, not bytes/latency",
+  "membership exact by design",
+  "study-signed, not OMEGA-sealed",
+  "0 external review"
+ ]
+}

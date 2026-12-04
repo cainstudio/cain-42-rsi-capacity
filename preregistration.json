@@ -1,0 +1,23 @@
+{
+ "schema":"cain42.rsi.capacity.prereg.v1",
+ "id":"CAP-1-MEMORY-CAPACITY",
+ "question":"Is the RSI bottleneck memory capacity? Sweep capacity from 8 to 128 over 56 distinct behaviours and test whether large uncurated memory reaches the same capability as verified admission.",
+ "design":"10 primitives over Z/32 give 75 distinct two-step behaviours. A universe of 56 is used by 3-chunk tasks; the base holds 8. Four generations propose 12 true new chunks + 12 distractors each. Tasks are three chunks from the universe and are solved iff all three are in the library. Probe: 128 three-chunk tasks over the universe; admission adds a proposal only if it raises covered chunk-slots by >= 2.",
+ "capacities":[8,16,32,64,128],
+ "arms":["FROZEN","GROW","ADMIT","LRU","LFU"],
+ "budget":"no search: exact membership predicate for 3-chunk tasks (the substrate is deliberate so capacity is isolated)",
+ "runs":"5 capacities x 5 arms x 5 generations x 300 tasks x 2 seeds = 75,000 task-runs",
+ "hypotheses":{
+  "H1_capacity_monotone":"GROW at 128 > GROW at 8 by >= 0.5",
+  "H2_blind_growth_ceiling":"GROW at 128 >= 0.95 (all 75 items fit)",
+  "H3_curation_at_64":"ADMIT at 64 >= GROW at 64 + 0.10",
+  "H4_admission_ceiling":"ADMIT at 64 >= 0.95 with 56 true items",
+  "H5_frozen_stale":"FROZEN <= 0.05",
+  "H6_admission_compresses":"at 128, ADMIT items < GROW items at equal >=0.95"
+ },
+ "falsifiers":{
+  "H1":"GROW128 - GROW8 < 0.5","H2":"GROW128 < 0.95","H3":"ADMIT64 - GROW64 < 0.10",
+  "H4":"ADMIT64 < 0.95","H5":"FROZEN > 0.05","H6":"ADMIT items >= GROW items"
+ },
+ "honesty":["Constructed substrate; capacity is counted in library items, not bytes or latency.","Membership is exact by design; this isolates capacity, it does not measure ARC-like reasoning.","Study-signed; not OMEGA-sealed; 0 external review."]
+}
